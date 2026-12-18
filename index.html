@@ -158,3 +158,589 @@ p{font-size:20px;line-height:1.6;color:#ddd}.small{font-size:15px;color:#aaa}.ce
 .reason-progress{font-size:18px;color:#ddd;margin:25px 0}
 .progress-track{height:5px;max-width:350px;margin:12px auto;background:#444;border-radius:5px;overflow:hidden}
 #reasonBar{height:100%;width:0;background:linear-gradient(90deg,#aaa,#fff);transition:.3s}
+
+/* REGALOS */
+.gifts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:650px;margin:30px auto}
+.gift{padding:18px 5px;background:#26372c;color:#f3e3c4;border:1px solid #b99a66;font-size:27px;transition:.2s;box-shadow:inset 0 0 0 3px #ffffff0a}
+.gift:hover{transform:translateY(-5px) rotate(-3deg);background:#40533e}
+
+
+/* PLAYLIST */
+.song-list{max-width:720px;margin:30px auto;border-top:1px solid #555;text-align:left}
+.song{display:grid;grid-template-columns:48px 1fr 28px;align-items:center;gap:14px;padding:17px 12px;border-bottom:1px solid #444;background:linear-gradient(90deg,#ffffff08,transparent);font-size:21px;transition:background .2s,transform .2s}
+.song:hover{background:#ffffff12;transform:translateX(5px)}
+.song-number{font:12px 'Special Elite';color:#b8b8b8;letter-spacing:2px}.song-note{color:#d7c59c;text-align:center}
+
+/* LABERINTO NAVIDEÑO: WINTER IN YOKOHAMA */
+#galeria{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#263b42 0,#182328 42%,#111 100%)}
+#galeria:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 15% 20%,#fff 99%,transparent),radial-gradient(2px 2px at 70% 12%,#fff 99%,transparent),radial-gradient(1px 1px at 45% 55%,#fff 99%,transparent),radial-gradient(2px 2px at 90% 75%,#fff 99%,transparent);background-size:170px 190px,230px 240px,130px 160px,210px 200px;animation:snowDrift 12s linear infinite}
+@keyframes snowDrift{to{background-position:40px 190px,-35px 240px,20px 160px,-25px 200px}}
+#galeria>*{position:relative;z-index:1}
+.winter-scene{max-width:760px;margin:24px auto 18px;padding:20px 18px 0;position:relative;border:1px solid #8b7957;background:linear-gradient(180deg,#263e49,#182a2d 65%,#1c2924);box-shadow:0 15px 45px #0009;overflow:hidden}
+.winter-scene:before{content:"✦     ·       ✧        ·       ✦";position:absolute;top:12px;left:0;width:100%;color:#f6e9c7;letter-spacing:22px;opacity:.65;font-size:13px}
+.winter-decor{display:flex;justify-content:space-between;align-items:end;height:55px;padding:0 8px;color:#d9c99f;font-size:34px;text-shadow:0 0 12px #e5d7a0}
+.winter-decor span:nth-child(2){font-size:22px;align-self:center;color:#e9d9ad}
+.maze-legend{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:16px 0;color:#e0dfd5;font-size:15px}.maze-legend span{display:flex;align-items:center;gap:7px}.legend-dot{width:12px;height:12px;border-radius:50%;display:inline-block}.dazai-dot{background:#d9c4a5}.fyodor-dot{background:#9fb4d1}
+.maze-hud{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px auto 12px}.hud-pill{padding:8px 15px;border:1px solid #b9a779;background:#14231f;color:#f3e6c7;border-radius:30px;font:12px 'Special Elite';letter-spacing:1px}
+.maze-frame{width:min(100%,560px);margin:0 auto;padding:11px;background:linear-gradient(135deg,#b49a65,#51472f 35%,#b49a65);box-shadow:0 12px 35px #0009;border-radius:5px}
+.maze{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;width:100%;aspect-ratio:13/9;background:#101510;touch-action:manipulation;border:4px solid #18251e}
+.maze-cell{position:relative;aspect-ratio:1;min-width:0;background:linear-gradient(145deg,#e7e0ce,#c6bda8);display:grid;place-items:center;overflow:visible}
+.maze-cell.wall{background:linear-gradient(145deg,#355541,#1a3026 70%);box-shadow:inset 0 0 0 1px #6c8666,inset 0 -4px 0 #14251d}
+.maze-cell.wall:after{content:"✧";font-size:9px;color:#c9d2a477;position:absolute;top:1px;right:3px}
+.maze-cell.start{background:linear-gradient(145deg,#dce6c9,#a9bd9e)}.maze-cell.exit{background:radial-gradient(circle,#fff2bd,#d7bb78 65%,#a8874e);box-shadow:inset 0 0 0 2px #fff0bd}
+.maze-cell.exit:after{content:"✦";position:absolute;top:-7px;right:-3px;color:#fff2b4;text-shadow:0 0 8px #fff;font-size:15px;animation:twinkle 1s infinite alternate}
+.maze-cell.collected{background:linear-gradient(145deg,#f2e8ce,#d2c5a8)}
+.maze-item{font-size:clamp(11px,2.5vw,20px);filter:drop-shadow(0 0 4px #fff);animation:itemFloat 1.5s ease-in-out infinite alternate;z-index:2}
+@keyframes itemFloat{to{transform:translateY(-3px) scale(1.12)}}
+.chibi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:4;filter:drop-shadow(0 3px 2px #0006);pointer-events:none;animation:chibiBob .55s ease-in-out infinite alternate}
+@keyframes chibiBob{to{transform:translateY(-2px)}}
+.chibi-head{position:relative;width:76%;height:56%;border-radius:48% 48% 44% 44%;background:linear-gradient(135deg,#ffe6cf,#d8ad91);border:1px solid #72594d;z-index:2;box-shadow:inset -3px -3px 0 #b77f6a33}
+.chibi-head:before{content:"";position:absolute;left:-7%;top:-13%;width:114%;height:53%;border-radius:60% 60% 25% 25%;background:var(--hair);clip-path:polygon(0 0,100% 0,93% 65%,80% 44%,72% 100%,55% 53%,43% 91%,30% 48%,18% 82%,10% 54%)}
+.chibi-head:after{content:"";position:absolute;left:15%;top:57%;width:70%;height:18%;border-bottom:1px solid #9e625c;border-radius:50%}
+.chibi-eyes{position:absolute;top:48%;left:0;width:100%;display:flex;justify-content:space-evenly;font:bold 8px Arial;color:#30242a;text-shadow:0 0 1px #30242a}
+.chibi-body{position:relative;width:68%;height:36%;margin-top:-2px;border-radius:38% 38% 18% 18%;background:var(--coat);border:1px solid #514a43;z-index:1;box-shadow:inset 0 4px 0 #ffffff35}
+.chibi-body:before{content:"";position:absolute;left:43%;top:0;height:100%;width:13%;background:#e9e0d2;clip-path:polygon(0 0,100% 0,70% 100%,30% 100%)}
+.chibi.dazai{--hair:#856044;--coat:#b7b0a4}.chibi.dazai .chibi-head:before{background:linear-gradient(135deg,#b28a65,#69462f)}
+.chibi.fyodor{--hair:#c7c8c9;--coat:#536c8c}.chibi.fyodor .chibi-head:before{background:linear-gradient(135deg,#f0efed,#a5a6ad)}
+.chibi.fyodor .chibi-body:after{content:"";position:absolute;top:-8%;left:20%;width:60%;height:20%;background:#e9e5df;border-radius:50% 50% 0 0}
+.chibi-name{position:absolute;bottom:-5px;font:7px Arial;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap;background:#18231ddd;padding:1px 4px;border-radius:4px}
+.maze-controls{display:flex;flex-direction:column;align-items:center;gap:5px;margin:18px auto 8px;user-select:none}.maze-controls>div{display:flex;gap:7px}.maze-control{width:48px;height:43px;border:1px solid #d1b77e;background:linear-gradient(#405b47,#233a2d);color:#fff1d1;font-size:19px;border-radius:8px;box-shadow:0 3px 0 #111;touch-action:manipulation}.maze-control:active{background:#657d5c;transform:translateY(2px);box-shadow:0 1px 0 #111}
+#mazeStatus{min-height:24px;color:#eee7d6}.maze-instructions{max-width:560px;margin:10px auto;color:#c8c7bd;font-size:15px}
+#mazeCelebration{position:fixed;inset:0;display:none;z-index:29;pointer-events:none;overflow:hidden}#mazeCelebration.show{display:block}#mazeCelebration span{position:absolute;top:-10%;font-size:25px;animation:confettiFall 2.8s ease-in forwards}@keyframes confettiFall{to{transform:translateY(115vh) rotate(540deg);opacity:.2}}
+@keyframes giftPop{0%{transform:scale(.2) rotate(-18deg);opacity:0}65%{transform:scale(1.15) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+#modal.show .modal-inner{animation:giftPop .65s cubic-bezier(.2,.9,.3,1.3)}
+@media(max-width:500px){.maze-frame{padding:5px}.maze{gap:1px}.maze-control{width:54px;height:48px}.winter-scene{padding:15px 7px 0}.winter-decor{height:45px}}
+
+/* MODALES */
+#modal{display:none;position:fixed;inset:0;background:#000d;z-index:30;align-items:center;justify-content:center;padding:20px}
+#modal.show{display:flex}.modal-inner{background:var(--paper);color:#111;padding:35px;max-width:600px;width:100%;max-height:85vh;overflow:auto;text-align:center;white-space:pre-line;box-shadow:0 0 30px #fff2}
+.modal-inner p{color:#222}
+.gallery-item{min-height:150px;border:1px dashed #aaa;display:grid;place-items:center;text-align:center;padding:15px;color:#aaa}
+input,textarea{background:#222;border:1px solid #777;color:white;padding:12px;width:100%;margin:8px 0}
+footer{text-align:center;padding:50px 20px;color:#aaa}
+.progress{height:5px;background:#444;position:fixed;top:0;left:0;z-index:20;width:100%}
+#progressBar{height:100%;width:0;background:#eee}
+@media(max-width:500px){
+ .tree{height:510px}.tree-foliage{inset:25px 0 55px}
+ .tree-ornaments,.tree-garlands,.tree-lights{inset:30px 0 55px}
+ .ornament{width:13px;height:13px}.tree-trunk{height:70px;width:45px}.tree-star{font-size:37px}
+ .gifts{gap:6px}.gift{padding:13px 2px;font-size:19px}section{padding:65px 6%}
+}
+</style>
+</head>
+<body>
+<div class="progress"><div id="progressBar"></div></div>
+<header><div class="logo">A. ♡ D.</div><nav><a href="#inicio">Inicio</a><a href="#historia">Historia</a><a href="#razones">200 razones</a><a href="#cartas">Cartas</a><a href="#final">Final</a></nav></header>
+
+<section id="inicio" class="center">
+<div class="kicker">THE WINTER ARCHIVE · DECEMBER 2026</div><h1>For my<br><em>dearest boy.</em></h1>
+<p>Un pequeño archivo de todas las cosas que hacen que mi mundo tenga tu nombre.</p><p class="small">A Christmas gift, made with love.</p>
+<button class="btn" onclick="document.querySelector('#carta').scrollIntoView()">Abrir el sobre ✦</button><div style="font-size:45px;margin-top:45px">❄︎ ✧ ❄︎</div>
+</section>
+<section id="carta" class="center"><div class="kicker">01 · AN OPEN LETTER</div><h2>Antes de comenzar...</h2><div class="paper">
+<p>Mi querido Adir:</p><p>No sabía muy bien cómo regalarte algo que pudiera reunir todo lo que significas para mí. Así que decidí crear un pequeño lugar donde guardar recuerdos, palabras, tonterías y todas esas cosas que quizá no digo tan seguido como debería.</p>
+<p>No es un regalo perfecto. Pero está hecho pensando en ti, en nosotros y en cada pequeño capítulo que nos trajo hasta aquí.</p><p>Con cariño, tu Dazai. ♡</p></div></section>
+<section id="clasificado"><div class="kicker">02 · CONFIDENTIAL FILE</div><h2>El expediente de mi persona favorita.</h2><div class="grid">
+<div class="card"><h3>SUJETO</h3><p>Adir. También conocido como mi Fyodor.</p></div><div class="card"><h3>DELITO</h3><p>Robarse mi atención sin autorización.</p></div><div class="card"><h3>EVIDENCIA</h3><p>Mensajes, bromas, recuerdos y una cantidad ridícula de cariño.</p></div><div class="card"><h3>VEREDICTO</h3><p>Culpable. Condenado a ser querido por mucho tiempo.</p></div></div></section>
+<section id="historia"><div class="kicker">03 · OUR HISTORY</div><h2>Érase una vez, nosotros.</h2><div class="timeline">
+<div class="event"><h3>El primer encuentro</h3><p>Todo comenzó en aquel team. Dazai llenó mal su ficha y Fyodor, que era admin, no tardó en llamarlo idiota. Una entrada bastante digna de nuestra historia, por supuesto.</p></div>
+<div class="event"><h3>Daily Chat</h3><p>Una o dos semanas después, dejamos de ser simples conocidos. Empezamos a hablar cada vez más y terminaste convirtiéndote en una parte importante de mis días.</p></div>
+<div class="event"><h3>Otros capítulos</h3><p>La vida nos llevó por caminos distintos, con otras personas, cambios y momentos que no salieron como esperábamos.</p></div>
+<div class="event"><h3>Volver a encontrarnos</h3><p>Regresamos a nuestras conversaciones y, casi sin darnos cuenta, volvimos a acercarnos muchísimo.</p></div>
+<div class="event"><h3>20 de junio de 2026</h3><p>El día en que dejamos de ser solamente una posibilidad y comenzamos nuestra propia historia.</p></div>
+<div class="event"><h3>Nuestra primera Navidad</h3><p>Y aquí estamos. Seis meses después, celebrando que coincidimos en este universo.</p></div></div></section>
+
+<section id="razones" class="center"><div class="kicker">04 · TWO HUNDRED REASONS</div><h2>200 reasons why I love you.</h2><p>Un árbol, veinte regalos y doscientas pequeñas razones. Cada esfera guarda una de ellas.</p>
+<div class="tree-stage"><div class="tree">
+<div class="tree-star">★</div><div class="tree-foliage"></div>
+<div class="tree-garlands"><span class="garland"></span><span class="garland"></span><span class="garland"></span><span class="garland"></span></div>
+<div class="tree-lights" id="treeLights"></div><div class="tree-ornaments" id="ornaments"></div><div class="tree-trunk"></div>
+</div><div class="tree-label">OUR LITTLE CHRISTMAS TREE</div></div>
+<div class="reason-progress" id="reasonProgress">0 / 200 razones descubiertas</div><div class="progress-track"><div id="reasonBar"></div></div>
+<h3>Los regalos escondidos</h3><p class="small">Cada caja contiene una cartita especial. ♡</p><div class="gifts" id="gifts"></div></section>
+
+<section id="cartas"><div class="kicker">05 · UNSENT LETTERS</div><h2>Cartas que guardé para ti.</h2><div class="grid">
+<button class="card btn" onclick="openMessage('c1')">✉ Carta I<br><span class="small">Cuando te extraño</span></button>
+<button class="card btn" onclick="openMessage('c2')">✉ Carta II<br><span class="small">Lo que admiro de ti</span></button>
+<button class="card btn" onclick="openMessage('c3')">✉ Carta III<br><span class="small">Para los días difíciles</span></button></div></section>
+<section id="galeria" class="center">
+<div class="kicker">06 · THE CHRISTMAS DELIVERY</div>
+<h2>¡Rápido! Ayuda a Dazai a entregarle un regalo a Fyodor.</h2>
+<p>Dazai está esperando al inicio del laberinto y Fyodor no piensa moverse de la salida. Guíalo hasta él para entregar el regalo navideño. ♡</p>
+<div class="winter-scene"><div class="winter-decor"><span>🎄</span><span>✧ ❄ ✧</span><span>🎄</span></div>
+<div class="maze-legend"><span><i class="legend-dot dazai-dot"></i> Dazai</span><span><i class="legend-dot fyodor-dot"></i> Fyodor</span><span>🎁 Meta</span><span>⭐ Recoge estrellas</span></div>
+<div class="maze-hud"><span class="hud-pill">⭐ REGALITOS: <b id="giftCount">0 / 5</b></span><span class="hud-pill">❄ MISIÓN: NAVIDAD</span></div>
+<div class="maze-frame"><div id="maze" class="maze" role="grid" aria-label="Laberinto. Usa las flechas del teclado o los controles para mover a Dazai."></div></div>
+<p id="mazeStatus" class="small" aria-live="polite">Dazai: «¡No puedo llegar tarde con mi regalo!»</p><div class="winter-decor"><span>🕯️</span><span>❄ Que comience la entrega ❄</span><span>🕯️</span></div></div>
+<div class="maze-instructions">Recoge las cinco estrellas del camino para cargar el regalo mágico. Evita los muros y llega hasta Fyodor. Muévete con las flechas, WASD o los botones.</div>
+<div class="maze-controls" aria-label="Controles del laberinto">
+<button class="maze-control up" type="button" data-move="up" aria-label="Mover arriba">▲</button>
+<div><button class="maze-control" type="button" data-move="left" aria-label="Mover izquierda">◀</button><button class="maze-control" type="button" data-move="down" aria-label="Mover abajo">▼</button><button class="maze-control" type="button" data-move="right" aria-label="Mover derecha">▶</button></div>
+</div>
+<button class="btn" type="button" id="mazeReset">Reiniciar misión ↻</button>
+<div id="mazeCelebration" aria-hidden="true"></div>
+<p class="small">Puedes usar las flechas del teclado, WASD o los botones de movimiento. ¡No dejes a Fyodor esperando!</p>
+</section>
+<section id="adoro"><div class="kicker">07 · THE LITTLE THINGS</div><h2>Las cosas que adoro de ti.</h2><div class="grid">
+<div class="card"><h3>Tu personalidad</h3><p>Tu manera de ser, tus ocurrencias y esa mezcla tan tuya de dulzura y carácter.</p></div><div class="card"><h3>Tu voz</h3><p>Una de esas pequeñas cosas que pueden mejorarme el día.</p></div><div class="card"><h3>Tus bromas</h3><p>Incluso cuando son absurdas. Especialmente cuando son absurdas.</p></div><div class="card"><h3>Tu cariño</h3><p>La forma en que intentas demostrar lo que sientes, incluso cuando no encuentras las palabras.</p></div><div class="card"><h3>Tu paciencia</h3><p>Por acompañarme incluso cuando mi cerebro decide hacer una temporada completa de drama.</p></div><div class="card"><h3>Tú</h3><p>No una versión idealizada. Tú, con todas tus partes.</p></div></div></section>
+<section id="detective"><div class="kicker">08 · THE DETECTIVE'S CASE</div><h2>Un misterio para Fyodor.</h2><div class="paper"><p>Un detective encuentra tres pistas: una ficha mal rellenada, una conversación interminable y una fecha escrita en un calendario: 20/06/2026.</p><p><b>¿Qué ocurrió realmente?</b></p>
+<button class="btn" onclick="showAnswer('¡Exacto! Una historia que empezó con una ficha desastrosa y terminó convirtiéndose en nosotros.')">Dazai y Fyodor se enamoraron.</button><button class="btn" onclick="showAnswer('Respuesta incorrecta. Aunque admito que la ficha sí fue un crimen administrativo.')">Hubo un robo en el team.</button></div></section>
+<section id="quiz"><div class="kicker">09 · HOW WELL DO YOU KNOW US?</div><h2>¿Cuánto recuerdas de nosotros?</h2><div class="card"><p><b>¿Qué ocurrió en nuestro primer encuentro?</b></p><button class="btn" onclick="quizAnswer(false)">Fyodor llenó mal una ficha.</button><button class="btn" onclick="quizAnswer(true)">Dazai llenó mal una ficha.</button><p id="quizResult"></p></div>
+<div class="card"><p><b>¿Qué día comenzamos nuestra relación?</b></p><button class="btn" onclick="quizDate(false)">20 de mayo de 2026</button><button class="btn" onclick="quizDate(true)">20 de junio de 2026</button><p id="quizDateResult"></p></div></section>
+<section id="playlist"><div class="kicker">10 · OUR SOUNDTRACK</div><h2>Canciones que me recuerdan a ti.</h2><p>Una pequeña banda sonora para nuestra historia.</p><div class="song-list">
+<div class="song"><span class="song-number">01</span><span>I wanna be yours</span><span class="song-note">♡</span></div>
+<div class="song"><span class="song-number">02</span><span>R U mine?</span><span class="song-note">✦</span></div>
+<div class="song"><span class="song-number">03</span><span>Bernadette</span><span class="song-note">♡</span></div>
+<div class="song"><span class="song-number">04</span><span>Tiroteo</span><span class="song-note">✦</span></div>
+<div class="song"><span class="song-number">05</span><span>Ama de mi sol</span><span class="song-note">♡</span></div>
+<div class="song"><span class="song-number">06</span><span>Tus vueltas</span><span class="song-note">✦</span></div>
+<div class="song"><span class="song-number">07</span><span>Morocha</span><span class="song-note">♡</span></div>
+</div><p class="small">Nuestra pequeña banda sonora. Cada canción guarda un pedacito de nosotros.</p></section>
+<section id="familia"><div class="kicker">11 · OUR LITTLE FAMILY</div><h2>Un pequeño rincón familiar.</h2><p>Entre nuestras bromas, nuestros universos ficticios y todas las cosas que inventamos, también hay un lugar para esa personita que adoptamos como nuestra hija.</p><div class="paper"><p>Una familia bastante peculiar, quizá. Pero nuestra al fin y al cabo. ♡</p></div></section>
+<section id="tiempo" class="center"><div class="kicker">12 · TIME WITH YOU</div><h2>Desde aquel 20 de junio.</h2><div class="grid">
+<div class="card"><h3 id="days">0</h3><p>días juntos</p></div><div class="card"><h3 id="hours">0</h3><p>horas</p></div><div class="card"><h3 id="minutes">0</h3><p>minutos</p></div><div class="card"><h3 id="seconds">0</h3><p>segundos</p></div></div><p class="small">Y todavía quedan tantos momentos por vivir.</p></section>
+<section id="secretos"><div class="kicker">13 · BETWEEN THE LINES</div><h2>Hay algo escondido aquí...</h2><p>Algunas cosas no necesitan estar escritas en letras enormes para ser importantes.</p><button class="btn" onclick="openMessage('secret')">Descubrir mensaje secreto</button></section>
+<section id="descripcion"><div class="kicker">14 · IF I COULD DESCRIBE YOU</div><h2>Si tuviera que describirte...</h2><div class="paper"><p>Diría que eres una persona que vale la pena conocer incluso en esos días en los que no sabes cómo explicar lo que pasa por tu cabeza. Que tienes una forma muy particular de hacerte presente y que, aunque a veces te cueste expresar lo que sientes, tus intentos también hablan de ti.</p><p>Diría que eres mi persona favorita para compartir tonterías, conversaciones largas y pequeños dramas que probablemente no necesitaban existir.</p></div></section>
+<section id="universo"><div class="kicker">15 · IN ANOTHER LIFETIME</div><h2>En otro universo...</h2><p>La nieve cubre Yokohama. Un detective encuentra una carta anónima dentro de un libro antiguo. La firma es apenas una inicial: A.</p><div class="card"><p>¿Qué hace Dazai?</p><button class="btn" onclick="story(1)">Sigue las pistas.</button><button class="btn" onclick="story(2)">Busca directamente a Fyodor.</button><p id="storyResult"></p></div></section>
+<section id="futuro"><div class="kicker">16 · OUR LITTLE FUTURE</div><h2>Cosas que quiero hacer contigo.</h2><p>Una lista para llenar a nuestro ritmo.</p><div class="card">
+<label><input type="checkbox"> Ver una película juntos.</label><br><label><input type="checkbox"> Crear más recuerdos.</label><br><label><input type="checkbox"> Tener una noche de juegos.</label><br><label><input type="checkbox"> Hacer una playlist compartida.</label><br><label><input type="checkbox"> Celebrar muchas Navidades.</label><br><label><input type="checkbox"> Seguir eligiéndonos.</label></div></section>
+<section id="regalo" class="center"><div class="kicker">17 · A GIFT WITHIN A GIFT</div><h2>Hay un último regalo.</h2><p>Y no, no es otra ficha mal rellenada.</p><button class="btn" onclick="openMessage('gift')">Abrir regalo ♡</button></section>
+<section id="estrellas"><div class="kicker">18 · UNTIL THE STARS RUN OUT</div><h2>Mis deseos para nosotros.</h2><div class="paper"><p>Deseo que tengamos más momentos felices que dudas, más conversaciones que silencios incómodos y más oportunidades de conocernos.</p><p>Deseo que podamos crecer, aprender y acompañarnos sin tener que ser perfectos.</p><p>Y deseo que la próxima Navidad también encontremos una razón para celebrar que seguimos aquí.</p></div></section>
+<section id="final" class="center"><div class="kicker">19 · CHRISTMAS, 2026</div><h1>Merry Christmas,<br><em>my love.</em></h1><div class="paper">
+<p>Adir:</p><p>Si llegaste hasta aquí, espero que hayas encontrado un poquito de todo lo que quería darte. No quería regalarte solamente una página bonita, sino un pedacito de nuestra historia.</p>
+<p>A veces pienso en lo extraño que fue nuestro comienzo. Una ficha mal hecha, un comentario bastante poco amable y dos personas que no tenían ni idea de lo que terminarían significando la una para la otra.</p>
+<p>Y, sin embargo, aquí estamos. Después de las conversaciones, las bromas, los cambios, las vueltas y todos esos capítulos que nos trajeron hasta este diciembre.</p>
+<p>Gracias por ser mi novio, mi mejor amigo, mi Fyodor y mi compañero de tantas tonterías. Gracias por intentar, por quedarte y por dejarme conocer cada una de tus versiones. No tienes que ser perfecto para merecer cariño, y nunca quiero que sientas que debes esconder las partes de ti que no sabes explicar.</p>
+<p>Me hace feliz poder decir que este año compartimos nuestra primera Navidad. Ojalá sea una de muchísimas más.</p>
+<p>Te elegiría en este universo, en otro, en una historia de detectives, en un casino lleno de secretos o en cualquier mundo absurdo que se nos ocurra inventar.</p>
+<p>Feliz Navidad, mi amor. Gracias por ser tú.</p><p>Con todo mi cariño,<br>tu Dazai. ♡</p></div><p>THE END? <br><span class="small">No. Just another chapter.</span></p></section>
+<footer><p>MADE WITH LOVE · FOR ADIR</p><p class="small">Every universe, every story, every version of us.</p></footer>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-inner"><div class="kicker">A LITTLE SECRET</div><h2 id="modalTitle">Para ti</h2><p id="modalText"></p><button class="btn" onclick="closeModal()">Cerrar ✦</button></div></div>
+
+<script>
+/* LAS 200 RAZONES */
+const rawReasons = `
+1. Porque eres una de las personas más dulces que he conocido.
+2. Porque tu sensibilidad es una de las cosas que más adoro de ti.
+3. Porque no necesitas ser perfecto para ser mi persona favorita.
+4. Porque incluso cuando no sabes cómo expresar lo que sientes, encuentras la manera de hacerme saber que me amas.
+5. Porque haces que me sienta querido.
+6. Porque tus ocurrencias son de mis cosas favoritas.
+7. Porque tienes una personalidad que no cambiaría por nada.
+8. Porque me encanta escucharte hablar.
+9. Porque podría pasarme horas escuchando tu voz.
+10. Porque tu risa tiene la capacidad de alegrarme hasta los días más difíciles.
+11. Porque consigues hacerme reír incluso cuando estoy de mal humor.
+12. Porque tus chistes, por más malos que sean, terminan encantándome.
+13. Porque eres adorable incluso cuando no te das cuenta.
+14. Porque me gusta cada pequeña peculiaridad que te hace ser tú.
+15. Porque no tienes que fingir ser alguien diferente conmigo.
+16. Porque admiro la manera en la que eres capaz de querer.
+17. Porque haces esfuerzos que quizás tú consideras pequeños, pero que para mí significan muchísimo.
+18. Porque no te rindes conmigo cuando me pongo dramático.
+19. Porque tienes una paciencia que muchas veces no sé cómo agradecerte.
+20. Porque eres mi niño precioso.
+21. Porque me encanta cuando intentas contentarme.
+22. Porque incluso después de una discusión sigues buscando la manera de acercarte a mí.
+23. Porque me haces sentir que vale la pena construir algo bonito juntos.
+24. Porque puedo compartir mis tonterías contigo sin sentir vergüenza.
+25. Porque eres mi compañero de ocurrencias.
+26. Porque me gusta conocer hasta los detalles más insignificantes de tu día.
+27. Porque me interesa todo aquello que te hace feliz.
+28. Porque quiero conocer todas tus versiones.
+29. Porque no considero que tu sensibilidad sea una debilidad.
+30. Porque jamás quisiera que escondieras esa parte tan bonita de ti.
+31. Porque me gusta tu manera de demostrar cariño.
+32. Porque tus palabras tienen un valor enorme para mí.
+33. Porque un simple mensaje tuyo puede cambiar mi día.
+34. Porque me haces sentir afortunado de tenerte.
+35. Porque eres la mejor pareja que he tenido.
+36. Porque contigo he descubierto formas de querer que antes no conocía.
+37. Porque me gusta la tranquilidad que encuentro en tu compañía.
+38. Porque puedo imaginar un futuro en el que sigamos eligiéndonos.
+39. Porque me encanta pensar en todas las experiencias que todavía nos esperan.
+40. Porque quiero seguir enamorándome de ti.
+41. Porque me gusta cómo eres cuando estás feliz.
+42. Porque tus pequeñas idioteces son parte de mis cosas favoritas.
+43. Porque tienes una manera muy particular de hacerme sonreír.
+44. Porque hasta nuestras conversaciones más absurdas terminan siendo recuerdos bonitos.
+45. Porque me encanta cuando eres espontáneo.
+46. Porque no necesito que tengas siempre las palabras correctas.
+47. Porque valoro cada intento tuyo de hacerme sentir amado.
+48. Porque me gusta que podamos ser nosotros mismos.
+49. Porque eres alguien a quien admiro muchísimo.
+50. Porque simplemente no puedo imaginar a alguien ocupando tu lugar.
+51. Porque me encanta nuestra pequeña familia.
+52. Porque me hace feliz ver cómo somos juntos con nuestra hija.
+53. Porque me gusta imaginar todas las aventuras que podríamos vivir los tres.
+54. Porque contigo puedo imaginar algo más grande que una simple relación.
+55. Porque me haces soñar con un hogar.
+56. Porque me gusta pensar que todavía tenemos muchísimas historias por escribir.
+57. Porque quiero compartir contigo los días buenos y los no tan buenos.
+58. Porque me gustaría celebrar cada uno de tus logros.
+59. Porque quiero acompañarte mientras cumples tus sueños.
+60. Porque me gustaría conocer cada versión de ti que todavía está por descubrir.
+61. Porque amo tu voz.
+62. Porque amo tu risa.
+63. Porque amo tu manera de hablar.
+64. Porque amo cuando me cuentas cosas sin importancia.
+65. Porque amo cuando te emocionas por algo.
+66. Porque amo tus ocurrencias.
+67. Porque amo tus bromas.
+68. Porque amo tu ternura.
+69. Porque amo tu forma de pensar.
+70. Porque amo que seas tan tú.
+71. Porque no me importa si los demás consideran infantil tu personalidad.
+72. Porque para mí ser sensible no tiene nada de malo.
+73. Porque no quiero que pierdas esa chispa que te caracteriza.
+74. Porque me encanta que tengas una manera tan particular de ver el mundo.
+75. Porque tus rarezas también son parte de lo que amo.
+76. Porque no necesito que seas alguien diferente para sentirme orgulloso de ti.
+77. Porque mereces recibir tanto cariño como el que das.
+78. Porque me gusta recordarte lo importante que eres.
+79. Porque quiero que siempre tengas un lugar donde puedas ser tú mismo.
+80. Porque me encanta que seas mi novio.
+81. Porque incluso cuando me enojo contigo sigues siendo alguien a quien adoro.
+82. Porque tus intentos por contentarme me parecen preciosos.
+83. Porque me importa que estés bien.
+84. Porque me preocupa cuando algo te sucede.
+85. Porque quisiera poder comprender incluso aquello que te cuesta explicar.
+86. Porque no espero que siempre sepas cómo expresar tus sentimientos.
+87. Porque entiendo que cada persona tiene su propia manera de demostrar amor.
+88. Porque me gusta aprender tu lenguaje del cariño.
+89. Porque tus esfuerzos no pasan desapercibidos para mí.
+90. Porque me haces querer ser una mejor pareja.
+91. Porque quiero aprender a quererte cada día mejor.
+92. Porque me gusta que podamos seguir creciendo juntos.
+93. Porque no quiero conocer solamente tus días buenos.
+94. Porque también quiero acompañarte cuando las cosas no salgan como esperabas.
+95. Porque me interesa lo que piensas, incluso cuando no estamos de acuerdo.
+96. Porque respeto tu manera de sentir.
+97. Porque quiero escuchar todo lo que tengas para contarme.
+98. Porque me gusta cuando compartes conmigo tus pequeños mundos.
+99. Porque eres importante para mí de una manera difícil de explicar.
+100. Porque, entre tantas personas, mi corazón tuvo la fortuna de encontrarte.
+101. Porque me encanta llamarte mi novio.
+102. Porque me gusta presumir lo mucho que te amo.
+103. Porque eres mi coincidencia favorita.
+104. Porque me encanta la historia que estamos escribiendo.
+105. Porque quiero seguir coleccionando recuerdos contigo.
+106. Porque me haces ilusión.
+107. Porque todavía consigues emocionarme con pequeños detalles.
+108. Porque me gusta cuando me dedicas tu tiempo.
+109. Porque me encanta saber de ti.
+110. Porque eres una de las primeras personas en las que pienso cuando tengo algo que contar.
+111. Porque me gusta compartir mis pensamientos contigo.
+112. Porque puedo ser dramático y tú ya sabes cómo tratar con mis ocurrencias.
+113. Porque me haces reír de cosas que ni siquiera deberían dar gracia.
+114. Porque tienes un talento especial para hacerme olvidar que estaba de mal humor.
+115. Porque tus tonterías tienen un espacio permanente en mi corazón.
+116. Porque me encanta nuestra complicidad.
+117. Porque tenemos pequeños momentos que nadie más podría entender de la misma manera.
+118. Porque me gusta que tengamos nuestras propias bromas.
+119. Porque contigo hasta lo cotidiano puede convertirse en algo especial.
+120. Porque nunca me cansaría de descubrir nuevas razones para adorarte.
+121. Porque quiero escuchar tu voz durante muchísimo tiempo.
+122. Porque quiero seguir riéndome contigo cuando seamos mayores.
+123. Porque me gustaría tener miles de fotografías y recuerdos a tu lado.
+124. Porque quiero conocer los lugares que sueñas visitar.
+125. Porque me gustaría acompañarte en tus proyectos.
+126. Porque quiero celebrar muchos cumpleaños contigo.
+127. Porque me emociona imaginar nuestras pequeñas tradiciones.
+128. Porque quiero tener días tranquilos contigo.
+129. Porque también quiero vivir aventuras absurdas contigo.
+130. Porque me gustaría que algún día podamos recordar todo lo que hemos vivido y reírnos juntos.
+131. Porque eres alguien con quien quisiera compartir mis logros.
+132. Porque quiero ser parte de tus momentos importantes.
+133. Porque me gusta imaginar un futuro en el que sigamos siendo nosotros.
+134. Porque quiero seguir conociéndote incluso después de muchísimos años.
+135. Porque no quiero dejar de descubrir cosas que me hagan enamorarme de ti.
+136. Porque quiero que sigamos teniendo motivos para elegirnos.
+137. Porque me gustaría construir recuerdos que podamos contar algún día.
+138. Porque quiero que tengas la oportunidad de cumplir todo aquello que deseas.
+139. Porque me gustaría verte crecer sin que pierdas aquello que te hace especial.
+140. Porque quiero seguir siendo testigo de tu historia.
+141. Porque me encanta tu manera de quererme.
+142. Porque me haces sentir especial.
+143. Porque me recuerdas que el amor también puede estar en los detalles pequeños.
+144. Porque me gusta cuando eres cariñoso conmigo.
+145. Porque adoro cuando me dices cuánto me amas.
+146. Porque tus demostraciones de cariño significan más de lo que imaginas.
+147. Porque me gusta que seas parte de mi vida.
+148. Porque contigo puedo compartir hasta mis pensamientos más aleatorios.
+149. Porque me haces sentir acompañado.
+150. Porque eres alguien a quien quiero cuidar y valorar.
+151. Porque me gusta tu existencia.
+152. Porque no cambiaría tus peculiaridades por una personalidad que los demás consideren perfecta.
+153. Porque me gusta que tengas sentimientos tan genuinos.
+154. Porque me encanta tu lado juguetón.
+155. Porque me gusta cuando te comportas como un pequeño niño emocionado.
+156. Porque me haces apreciar las cosas sencillas.
+157. Porque tienes una forma de ser que no encuentro en nadie más.
+158. Porque me gusta incluso cuando no sabes qué decir.
+159. Porque no necesito grandes declaraciones para reconocer tu amor.
+160. Porque tus pequeñas acciones también hablan por ti.
+161. Porque quiero aprenderme tus gustos de memoria.
+162. Porque me interesa conocer tus miedos y tus sueños.
+163. Porque quiero escuchar las historias de tu infancia.
+164. Porque me gustaría conocer cada rincón de tu personalidad.
+165. Porque me encanta cuando me dejas formar parte de tu mundo.
+166. Porque quiero que sepas que puedes contar conmigo.
+167. Porque me importa tu felicidad.
+168. Porque deseo que siempre tengas motivos para sonreír.
+169. Porque me gusta verte siendo feliz.
+170. Porque tu bienestar es importante para mí.
+171. Porque eres mi niño bonito, incluso cuando eres un tremendo desastre.
+172. Porque me encanta molestarte con cariño.
+173. Porque nuestras pequeñas tonterías hacen que te quiera todavía más.
+174. Porque me gusta cuando conseguimos convertir un momento aburrido en uno divertido.
+175. Porque eres mi cómplice favorito.
+176. Porque me encanta la familia que hemos formado a nuestra manera.
+177. Porque nuestra hija adoptiva también forma parte de los recuerdos que atesoro contigo.
+178. Porque me gusta imaginar todo lo que todavía podemos construir juntos.
+179. Porque me haces sentir que el futuro puede ser algo bonito.
+180. Porque quiero seguir escribiendo nuestra historia.
+181. Porque no me canso de decirte que te amo.
+182. Porque cada día encuentro algún detalle nuevo que me recuerda por qué te elegí.
+183. Porque me enamora tu manera de existir.
+184. Porque eres mucho más de lo que alguna vez imaginé que podría encontrar.
+185. Porque no necesito compararte con nadie para saber lo especial que eres.
+186. Porque me encanta que seas mi persona favorita.
+187. Porque quiero seguir descubriendo maneras de hacerte feliz.
+188. Porque me gusta pensar que todavía nos quedan muchísimos primeros momentos.
+189. Porque quiero que algún día podamos mirar atrás y sentirnos orgullosos de todo lo que construimos.
+190. Porque incluso después de conocerte tanto, todavía me emocionas.
+191. Porque eres mi niño y me encanta poder llamarte así.
+192. Porque quisiera volver a conocerte una y otra vez, en cada vida que pudiera existir.
+193. Porque si tuviera que volver a elegir, desearía encontrarte nuevamente.
+194. Porque no cambiaría nuestra historia por una historia perfecta que no fuera nuestra.
+195. Porque me has regalado momentos que guardaré con muchísimo cariño.
+196. Porque quiero seguir enamorándome de ti en todas las etapas de nuestra vida.
+197. Porque nunca me parecerá suficiente todo el cariño que quisiera darte.
+198. Porque eres una de las cosas más bonitas que me ha permitido vivir la vida.
+199. Porque, aunque escribiera otras mil razones, seguiría encontrando nuevas cosas que amar de ti.
+200. Porque eres tú, Adir. Y si algo tengo claro es que quiero seguir eligiéndote, conociéndote y amándote durante todo el tiempo que la vida nos permita compartir.
+`.trim();
+
+const reasons=rawReasons.split("\n").map(line=>line.trim()).filter(line=>/^\d{1,3}\./.test(line)).map(line=>line.replace(/^\d{1,3}\.\s*/,""));
+const storageKey="adirChristmasReasons2026";
+let discovered=[];
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||"[]");if(Array.isArray(saved))discovered=saved.filter(n=>Number.isInteger(n)&&n>=0&&n<reasons.length)}catch(e){discovered=[]}
+
+const ornaments=document.getElementById("ornaments");
+const gifts=document.getElementById("gifts");
+const reasonProgress=document.getElementById("reasonProgress");
+const reasonBar=document.getElementById("reasonBar");
+
+function saveProgress(){
+ try{localStorage.setItem(storageKey,JSON.stringify(discovered))}catch(e){}
+ reasonProgress.textContent=discovered.length+" / 200 razones descubiertas";
+ reasonBar.style.width=(discovered.length/200*100)+"%";
+ document.querySelectorAll(".ornament").forEach((b,i)=>b.classList.toggle("seen",discovered.includes(i)));
+}
+function showModal(title,text){
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalText").textContent=text||"";
+ document.getElementById("modal").classList.add("show");
+}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function showReason(index){
+ if(!reasons[index]){showModal("Una esfera vacía","Esta razón todavía no está añadida.");return}
+ if(!discovered.includes(index)){discovered.push(index);saveProgress()}
+ showModal(index===199?"La razón número 200 ♡":"Razón "+(index+1),reasons[index]);
+}
+
+/* 200 esferas en filas estables, dentro de la silueta del árbol */
+let index=0;
+const rowCounts=[5,7,9,10,11,12,13,14,14,15,15,15,15,15,15,15];
+const rowTops=[4,10,16,22,28,34,40,46,52,58,64,70,76,82,88,94];
+rowCounts.forEach((count,row)=>{
+ const y=rowTops[row];
+ const width=12+(row/(rowCounts.length-1))*84;
+ const spacing=width/count;
+ for(let col=0;col<count&&index<200;col++){
+  const b=document.createElement("button");
+  b.type="button";b.className="ornament";b.textContent=index+1;
+  b.title="Razón "+(index+1);b.setAttribute("aria-label","Descubrir razón "+(index+1));
+  const stagger=(row%2)*spacing*.12;
+  const left=50-width/2+spacing*(col+.5)+stagger;
+  b.style.left=Math.max(4,Math.min(96,left))+"%";
+  b.style.top=y+"%";
+  const currentIndex=index;b.addEventListener("click",()=>showReason(currentIndex));
+  ornaments.appendChild(b);index++;
+ }
+});
+
+/* Luces: el contenedor ahora sí existe en el HTML */
+const treeLights=document.getElementById("treeLights");
+for(let i=0;i<45;i++){
+ const light=document.createElement("span");
+ const y=8+((i*37)%82);
+ const width=12+(y/90)*84;
+ const x=50-width/2+((i*53)%100)/100*width;
+ light.style.left=x+"%";light.style.top=y+"%";light.style.animationDelay=((i%10)*.19)+"s";
+ treeLights.appendChild(light);
+}
+
+/* VEINTE REGALOS: CARTITAS INDEPENDIENTES */
+const giftLetters=[
+{title:"Un pequeño recordatorio",text:"Quiero que recuerdes que eres alguien muy importante para mí. No necesitas hacer nada extraordinario para merecer cariño. Me basta con que seas tú. ♡"},
+{title:"Cuando tengas un día difícil",text:"No todos los días tienen que ser buenos. Si alguna vez sientes que todo pesa demasiado, recuerda que no tienes que resolverlo todo de una vez. Mereces descansar, respirar y volver a intentarlo a tu ritmo."},
+{title:"Mi coincidencia favorita",text:"A veces me parece increíble que una ficha mal rellenada terminara convirtiéndose en una historia como la nuestra. Definitivamente, aquel pequeño desastre administrativo tenía un propósito."},
+{title:"Una promesa",text:"Prometo seguir intentando conocerte, escucharte y comprenderte. No siempre tendré las palabras perfectas, pero quiero que mis acciones también te recuerden cuánto te quiero."},
+{title:"Para mi Fyodor",text:"Mi querido Fyodor, espero que nunca pierdas esa personalidad tan tuya. Incluso cuando eres un pequeño desastre, sigues siendo uno de mis personajes favoritos de esta historia."},
+{title:"Si pudieras verte como yo te veo",text:"Ojalá pudieras contemplarte por un momento desde mi perspectiva. Quizá entenderías por qué tantas cosas pequeñas de ti consiguen hacerme feliz."},
+{title:"Un deseo navideño",text:"Deseo que esta Navidad te regale tranquilidad, sonrisas y momentos bonitos. Y si puedo formar parte de alguno de ellos, ya tendré un motivo más para estar feliz."},
+{title:"Nuestra pequeña familia",text:"Me encanta que hayamos creado nuestro propio rinconcito familiar, con nuestras bromas, nuestra pequeña hija y todas esas cosas que solamente nosotros entendemos."},
+{title:"Una confesión",text:"A veces me quedo pensando en ti sin ninguna razón particular. Simplemente recuerdo algo que dijiste, una conversación o alguna tontería tuya y termino sonriendo."},
+{title:"Mi lugar favorito",text:"No necesito que todo sea perfecto para disfrutar de estar contigo. Muchas veces, mis momentos favoritos son los más sencillos: hablar, reírnos y compartir un poquito de nuestros días."},
+{title:"Para cuando dudes",text:"No tienes que competir con nadie ni convertirte en otra persona para ser suficiente. Eres alguien valioso tal como eres, y quiero que puedas recordarlo incluso cuando te cueste hacerlo."},
+{title:"Una carta pequeñita",text:"Gracias por cada conversación, cada broma, cada intento y cada momento que hemos compartido. Puede que algunas cosas parezcan insignificantes, pero yo las guardo con muchísimo cariño."},
+{title:"En otro universo",text:"Si existieran infinitos universos, me gustaría imaginar que en muchos de ellos también terminamos encontrándonos. Tal vez con otra historia, otros nombres y la misma costumbre de molestarnos."},
+{title:"Mi compañero de tonterías",text:"Espero que nunca nos falten las conversaciones absurdas, los dramas innecesarios, las bromas cuestionables y esos momentos en los que ninguno de los dos sabe cómo terminamos hablando de semejante cosa."},
+{title:"Lo que quiero para ti",text:"Quiero que cumplas tus sueños, que descubras cosas nuevas, que conozcas lugares hermosos y que tengas muchísimos motivos para sentirte orgulloso de ti mismo."},
+{title:"Un abrazo en palabras",text:"Si hoy necesitas un poquito de cariño, aquí tienes uno escrito. Espero que estas palabras te recuerden que eres querido y que tu presencia hace una diferencia bonita en mi vida."},
+{title:"Nuestra historia",text:"No cambiaría nuestro comienzo por uno más perfecto. Me gusta nuestra historia con sus casualidades, sus momentos extraños, sus vueltas y todas las cosas que la hacen nuestra."},
+{title:"Para mi niño bonito",text:"Espero que nunca sientas que debes ocultar tus partes más sensibles o tus días complicados. También quiero conocer esas versiones tuyas, sin que tengas que fingir estar bien todo el tiempo."},
+{title:"Un futuro por escribir",text:"Todavía nos esperan muchísimas páginas en blanco. No sé exactamente qué habrá en ellas, pero me emociona pensar en todos los recuerdos que aún podemos crear."},
+{title:"El último regalo",text:"De todas las cosas que podría escribirte, hay una que quiero dejar muy clara: te amo, Adir. Gracias por coincidir conmigo, por compartir tu mundo y por formar parte del mío. Feliz Navidad, mi amor. ♡"}
+];
+giftLetters.forEach((letter,box)=>{
+ const b=document.createElement("button");b.type="button";b.className="gift";b.textContent="🎁";
+ b.title="Abrir cartita "+(box+1);b.setAttribute("aria-label","Abrir cartita "+(box+1));
+ b.addEventListener("click",()=>showModal(letter.title,letter.text));gifts.appendChild(b);
+});
+saveProgress();
+
+/* CARTAS Y MINI JUEGOS */
+const messages={
+ c1:"A veces te extraño incluso cuando acabamos de hablar. Supongo que hay personas cuya compañía se vuelve parte de nuestros días. Tú eres una de ellas.",
+ c2:"Admiro tus intentos, tu manera de ser y todas esas pequeñas cosas que quizá tú no consideras especiales, pero que yo sí noto.",
+ c3:"No tienes que encontrar siempre las palabras correctas. También puedes simplemente ser tú. No espero perfección de ti.",
+ secret:"Si tuviera que volver a empezar nuestra historia, aceptaría incluso aquella ficha desastrosa. Porque me llevó hasta ti.",
+ gift:"Mi regalo eres tú, no como una posesión, sino como la persona con la que tengo la suerte de compartir esta historia. Gracias por existir, Adir. ♡"
+};
+function openMessage(id){if(messages[id])showModal("Una carta para ti",messages[id])}
+function showAnswer(text){showModal("Resolución del caso",text)}
+function quizAnswer(ok){document.getElementById("quizResult").textContent=ok?"¡Correcto! El desastre administrativo fue responsabilidad de Dazai. ♡":"Incorrecto. ¡Fue Dazai quien rellenó mal la ficha!"}
+function quizDate(ok){document.getElementById("quizDateResult").textContent=ok?"¡Correcto! 20 de junio de 2026. Nuestra fecha. ♡":"Casi, pero nuestra fecha es el 20 de junio de 2026."}
+function story(choice){document.getElementById("storyResult").textContent=choice===1?"Las pistas llevan a una biblioteca antigua. Allí hay una segunda carta: «No hacía falta que me buscaras. Siempre supe que vendrías».":"Fyodor está esperándote junto a una ventana cubierta de nieve. «Llegas tarde, Dazai». Ambos terminan riéndose. Sea cual sea el camino, la historia los reúne."}
+
+
+/* MINIJUEGO: ENTREGA NAVIDEÑA */
+const mazeLayout=[
+ "1111111111111",
+ "1000001000001",
+ "1011101011101",
+ "1000101000101",
+ "1110101110101",
+ "1000100000101",
+ "1011110111101",
+ "1000000000001",
+ "1111111111111"
+];
+const mazeEl=document.getElementById("maze"),mazeStatus=document.getElementById("mazeStatus");
+const mazeStart={r:1,c:1},mazeExit={r:7,c:11};
+const starSpots=["1,3","3,1","5,5","5,9","7,7"];
+let dazaiPosition={...mazeStart},collectedStars=[],giftDelivered=false;
+function renderMaze(){
+ mazeEl.innerHTML="";
+ mazeLayout.forEach((row,r)=>[...row].forEach((value,c)=>{
+  const cell=document.createElement("div");cell.className="maze-cell "+(value==="1"?"wall":"path");cell.setAttribute("role","gridcell");
+  const pos=r+","+c;
+  if(r===mazeStart.r&&c===mazeStart.c)cell.classList.add("start");
+  if(r===mazeExit.r&&c===mazeExit.c){cell.classList.add("exit");cell.appendChild(makeChibi("fyodor","Fyodor"));}
+  if(starSpots.includes(pos)&&!collectedStars.includes(pos)){const star=document.createElement("span");star.className="maze-item";star.textContent="⭐";cell.appendChild(star)}
+  if(r===dazaiPosition.r&&c===dazaiPosition.c&&!giftDelivered)cell.appendChild(makeChibi("dazai","Dazai"));
+  mazeEl.appendChild(cell);
+ }));
+ document.getElementById("giftCount").textContent=collectedStars.length+" / 5";
+}
+function makeChibi(kind,name){
+ const figure=document.createElement("div");figure.className="chibi "+kind;
+ figure.innerHTML='<span class="chibi-head"><span class="chibi-eyes">●　●</span></span><span class="chibi-body"></span><span class="chibi-name">'+name+'</span>';
+ return figure;
+}
+function celebrateDelivery(){
+ const layer=document.getElementById("mazeCelebration");layer.innerHTML="";
+ ["❄","✦","🎁","✨","❄","⭐","♡","✧","🎄","❄","✨","♡"].forEach((symbol,i)=>{const bit=document.createElement("span");bit.textContent=symbol;bit.style.left=(i*8+Math.random()*4)+"%";bit.style.animationDelay=(Math.random()*.7)+"s";layer.appendChild(bit)});
+ layer.classList.add("show");setTimeout(()=>layer.classList.remove("show"),3200);
+}
+function moveDazai(direction){
+ if(giftDelivered)return;
+ const delta={up:[-1,0],down:[1,0],left:[0,-1],right:[0,1]}[direction];if(!delta)return;
+ const nr=dazaiPosition.r+delta[0],nc=dazaiPosition.c+delta[1];
+ if(nr<0||nr>=mazeLayout.length||nc<0||nc>=mazeLayout[0].length||mazeLayout[nr][nc]==="1"){
+  mazeStatus.textContent="Dazai: «¡Auch! Ese camino está bloqueado...»";return;
+ }
+ dazaiPosition={r:nr,c:nc};const pos=nr+","+nc;
+ if(starSpots.includes(pos)&&!collectedStars.includes(pos)){
+  collectedStars.push(pos);mazeStatus.textContent="¡Una estrella más! El regalo brilla con más fuerza. ✨";
+ }else mazeStatus.textContent="Dazai: «Voy por buen camino... ¡Fyodor, espérame!»";
+ if(nr===mazeExit.r&&nc===mazeExit.c){
+  giftDelivered=true;renderMaze();celebrateDelivery();mazeStatus.textContent="¡Misión cumplida! Dazai llegó hasta Fyodor con su regalo. ♡";
+  setTimeout(()=>showModal("🎁 ¡Feliz Navidad, mi Fyodor! ♡",`La nieve cae suavemente sobre Yokohama cuando Dazai por fin llega hasta él. Tiene las mejillas algo sonrojadas por el frío y sostiene entre las manos una caja envuelta con cuidado. Las cinco estrellas que recogió durante el camino comienzan a iluminar el lazo.
+
+Fyodor lo mira, primero con sorpresa y después con esa pequeña sonrisa que Dazai conoce tan bien.
+
+«Pensé que te perderías», murmura Fyodor.
+
+«¿Y dejarte sin tu regalo? Ni en tus sueños, Fedya».
+
+Mi querido Adir:
+
+Quisiera que pudieras ver este regalo como yo veo todo lo que eres para mí: algo que no necesita ser perfecto ni extraordinario para convertirse en una de las cosas más valiosas de mi vida. Me habría gustado guardar dentro de esta cajita cada conversación, cada risa, cada broma absurda, cada momento en el que conseguiste hacerme feliz sin siquiera darte cuenta.
+
+Gracias por llegar a mi vida y hacerte un espacio en ella. Gracias por tu paciencia, por tu dulzura, por tus ocurrencias y por todas esas pequeñas maneras en las que me demuestras tu cariño. También quiero que recuerdes que no tienes que tener siempre las palabras correctas, ni estar bien todo el tiempo, ni convertirte en alguien distinto para que yo encuentre motivos para quererte. Me gustan tus distintas versiones, tus días buenos, tus días complicados y hasta ese lado tuyo que a veces intenta hacerse el difícil.
+
+No sé qué caminos nos esperan ni cuántos laberintos tendremos que atravesar, pero sí sé que quiero seguir conociéndote. Quiero continuar acumulando historias contigo, celebrar tus logros, acompañarte cuando algo te pese y compartir todas esas tonterías que solo nosotros entendemos. Quiero que esta sea apenas una de las muchas Navidades en las que pueda recordarte lo importante que eres para mí.
+
+Si pudiera pedir un deseo esta noche, sería que nunca dudes del lugar tan bonito que tienes en mi corazón. Y si alguna vez el camino se vuelve complicado, espero que recuerdes que siempre voy a querer encontrarte al final de él.
+
+Feliz Navidad, mi amor. Gracias por ser mi Adir, mi Fyodor y una de mis casualidades favoritas.
+
+Te amo muchísimo.
+
+— Tu Dazai ♡`),450);
+ }else renderMaze();
+}
+document.querySelectorAll(".maze-control").forEach(button=>button.addEventListener("click",()=>moveDazai(button.dataset.move)));
+document.addEventListener("keydown",event=>{
+ const key=event.key.toLowerCase(),keys={arrowup:"up",w:"up",arrowdown:"down",s:"down",arrowleft:"left",a:"left",arrowright:"right",d:"right"};
+ const game=document.getElementById("galeria");if(keys[key]&&game.getBoundingClientRect().top<window.innerHeight&&game.getBoundingClientRect().bottom>0){event.preventDefault();moveDazai(keys[key])}
+});
+document.getElementById("mazeReset").addEventListener("click",()=>{
+ dazaiPosition={...mazeStart};collectedStars=[];giftDelivered=false;document.getElementById("mazeCelebration").classList.remove("show");mazeStatus.textContent="Dazai: «¡No puedo llegar tarde con mi regalo!»";renderMaze();
+});
+renderMaze();
+
+/* CONTADOR: fecha local para evitar diferencias de zona horaria */
+function updateTime(){
+ const start=new Date(2026,5,20,0,0,0);
+ const diff=Math.max(0,Date.now()-start.getTime());
+ const days=Math.floor(diff/86400000);
+ const hours=Math.floor((diff%86400000)/3600000);
+ const minutes=Math.floor((diff%3600000)/60000);
+ const seconds=Math.floor((diff%60000)/1000);
+ document.getElementById("days").textContent=days;
+ document.getElementById("hours").textContent=hours;
+ document.getElementById("minutes").textContent=minutes;
+ document.getElementById("seconds").textContent=seconds;
+}
+updateTime();setInterval(updateTime,1000);
+
+/* BARRA DE DESPLAZAMIENTO */
+function updateScrollProgress(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ document.getElementById("progressBar").style.width=(max>0?window.scrollY/max*100:0)+"%";
+}
+window.addEventListener("scroll",updateScrollProgress,{passive:true});
+window.addEventListener("resize",updateScrollProgress);
+updateScrollProgress();
+
+/* CIERRE DEL MODAL */
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+</script>
+</body>
+</html>
