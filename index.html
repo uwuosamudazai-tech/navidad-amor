@@ -910,13 +910,18 @@ function showReason(index){
   showModal(title,reasons[index]);
 }
 
-/* DISTRIBUCIÓN DE LAS 200 ESFERAS */
+
+/* DISTRIBUCIÓN ORGÁNICA DE LAS 200 ESFERAS */
 
 let index=0;
+const totalRows=16;
 
-for(let row=0;row<13;row++){
+for(let row=0;row<totalRows;row++){
 
-  let count=row===12?20:4+row*2;
+  const count=Math.ceil(5+row*1.75);
+  const y=4+(row/(totalRows-1))*90;
+
+  const width=12+(row/(totalRows-1))*88;
 
   for(let col=0;col<count;col++){
 
@@ -928,59 +933,142 @@ for(let row=0;row<13;row++){
     b.title="Razón "+(index+1);
     b.setAttribute("aria-label","Descubrir razón "+(index+1));
 
-    const width=12+row*6.1;
-    const left=50-width/2+(col/(count-1))*width;
-    const top=5+row*7.25;
+    const spacing=width/count;
+    const jitter=(Math.random()-.5)*spacing*.55;
+    const left=50-width/2+spacing*(col+.5)+jitter;
+    const top=y+(Math.random()-.5)*2.5;
 
     b.style.left=left+"%";
     b.style.top=top+"%";
 
-    b.onclick=()=>showReason(index);
-
-    // Se guarda el índice propio de cada esfera.
     const currentIndex=index;
     b.onclick=()=>showReason(currentIndex);
 
     ornaments.appendChild(b);
-
     index++;
   }
 }
 
-/* VEINTE REGALOS */
+/* LUCES DEL ÁRBOL */
+
+const treeLights=document.getElementById("treeLights");
+
+for(let i=0;i<45;i++){
+  const light=document.createElement("span");
+  const y=8+Math.random()*82;
+  const width=12+(y/90)*88;
+  const x=50-width/2+Math.random()*width;
+
+  light.style.left=x+"%";
+  light.style.top=y+"%";
+  light.style.animationDelay=(Math.random()*2)+"s";
+
+  treeLights.appendChild(light);
+}
+
+
+
+/* VEINTE REGALOS: CARTITAS INDEPENDIENTES */
+
+const giftLetters=[
+  {
+    title:"Un pequeño recordatorio",
+    text:"Quiero que recuerdes que eres alguien muy importante para mí. No necesitas hacer nada extraordinario para merecer cariño. Me basta con que seas tú. ♡"
+  },
+  {
+    title:"Cuando tengas un día difícil",
+    text:"No todos los días tienen que ser buenos. Si alguna vez sientes que todo pesa demasiado, recuerda que no tienes que resolverlo todo de una vez. Mereces descansar, respirar y volver a intentarlo a tu ritmo."
+  },
+  {
+    title:"Mi coincidencia favorita",
+    text:"A veces me parece increíble que una ficha mal rellenada terminara convirtiéndose en una historia como la nuestra. Definitivamente, aquel pequeño desastre administrativo tenía un propósito."
+  },
+  {
+    title:"Una promesa",
+    text:"Prometo seguir intentando conocerte, escucharte y comprenderte. No siempre tendré las palabras perfectas, pero quiero que mis acciones también te recuerden cuánto te quiero."
+  },
+  {
+    title:"Para mi Fyodor",
+    text:"Mi querido Fyodor, espero que nunca pierdas esa personalidad tan tuya. Incluso cuando eres un pequeño desastre, sigues siendo uno de mis personajes favoritos de esta historia."
+  },
+  {
+    title:"Si pudieras verte como yo te veo",
+    text:"Ojalá pudieras contemplarte por un momento desde mi perspectiva. Quizá entenderías por qué tantas cosas pequeñas de ti consiguen hacerme feliz."
+  },
+  {
+    title:"Un deseo navideño",
+    text:"Deseo que esta Navidad te regale tranquilidad, sonrisas y momentos bonitos. Y si puedo formar parte de alguno de ellos, ya tendré un motivo más para estar feliz."
+  },
+  {
+    title:"Nuestra pequeña familia",
+    text:"Me encanta que hayamos creado nuestro propio rinconcito familiar, con nuestras bromas, nuestra pequeña hija y todas esas cosas que solamente nosotros entendemos."
+  },
+  {
+    title:"Una confesión",
+    text:"A veces me quedo pensando en ti sin ninguna razón particular. Simplemente recuerdo algo que dijiste, una conversación o alguna tontería tuya y termino sonriendo."
+  },
+  {
+    title:"Mi lugar favorito",
+    text:"No necesito que todo sea perfecto para disfrutar de estar contigo. Muchas veces, mis momentos favoritos son los más sencillos: hablar, reírnos y compartir un poquito de nuestros días."
+  },
+  {
+    title:"Para cuando dudes",
+    text:"No tienes que competir con nadie ni convertirte en otra persona para ser suficiente. Eres alguien valioso tal como eres, y quiero que puedas recordarlo incluso cuando te cueste hacerlo."
+  },
+  {
+    title:"Una carta pequeñita",
+    text:"Gracias por cada conversación, cada broma, cada intento y cada momento que hemos compartido. Puede que algunas cosas parezcan insignificantes, pero yo las guardo con muchísimo cariño."
+  },
+  {
+    title:"En otro universo",
+    text:"Si existieran infinitos universos, me gustaría imaginar que en muchos de ellos también terminamos encontrándonos. Tal vez con otra historia, otros nombres y la misma costumbre de molestarnos."
+  },
+  {
+    title:"Mi compañero de tonterías",
+    text:"Espero que nunca nos falten las conversaciones absurdas, los dramas innecesarios, las bromas cuestionables y esos momentos en los que ninguno de los dos sabe cómo terminamos hablando de semejante cosa."
+  },
+  {
+    title:"Lo que quiero para ti",
+    text:"Quiero que cumplas tus sueños, que descubras cosas nuevas, que conozcas lugares hermosos y que tengas muchísimos motivos para sentirte orgulloso de ti mismo."
+  },
+  {
+    title:"Un abrazo en palabras",
+    text:"Si hoy necesitas un poquito de cariño, aquí tienes uno escrito. Espero que estas palabras te recuerden que eres querido y que tu presencia hace una diferencia bonita en mi vida."
+  },
+  {
+    title:"Nuestra historia",
+    text:"No cambiaría nuestro comienzo por uno más perfecto. Me gusta nuestra historia con sus casualidades, sus momentos extraños, sus vueltas y todas las cosas que la hacen nuestra."
+  },
+  {
+    title:"Para mi niño bonito",
+    text:"Espero que nunca sientas que debes ocultar tus partes más sensibles o tus días complicados. También quiero conocer esas versiones tuyas, sin que tengas que fingir estar bien todo el tiempo."
+  },
+  {
+    title:"Un futuro por escribir",
+    text:"Todavía nos esperan muchísimas páginas en blanco. No sé exactamente qué habrá en ellas, pero me emociona pensar en todos los recuerdos que aún podemos crear."
+  },
+  {
+    title:"El último regalo",
+    text:"De todas las cosas que podría escribirte, hay una que quiero dejar muy clara: te amo, Adir. Gracias por coincidir conmigo, por compartir tu mundo y por formar parte del mío. Feliz Navidad, mi amor. ♡"
+  }
+];
 
 for(let box=0;box<20;box++){
 
   const b=document.createElement("button");
   b.className="gift";
   b.textContent="🎁";
-  b.title="Regalo "+(box+1);
+  b.title="Abrir cartita "+(box+1);
+  b.setAttribute("aria-label","Abrir cartita "+(box+1));
 
   b.onclick=()=>{
-    const start=box*10;
-    const end=Math.min(start+10,reasons.length);
-
-    if(start>=reasons.length){
-      showModal("Regalo "+(box+1),"Todavía faltan razones por añadir.");
-      return;
-    }
-
-    let content="";
-
-    for(let i=start;i<end;i++){
-      if(!discovered.includes(i)){
-        discovered.push(i);
-      }
-
-      content+=(i+1)+". "+reasons[i]+"\n\n";
-    }
-
-    saveProgress();
-    showModal("Regalo "+(box+1),content);
+    const letter=giftLetters[box];
+    showModal(letter.title,letter.text);
   };
 
   gifts.appendChild(b);
 }
+
 
 saveProgress();
 
