@@ -60,7 +60,8 @@ p{font-size:20px;line-height:1.6;color:#ddd}
 .event{margin:30px 0;position:relative}
 .event:before{content:"✦";position:absolute;left:-33px;color:#ddd}
 
-/* ÁRBOL INTERACTIVO */
+
+/* ÁRBOL NAVIDEÑO */
 
 .tree-stage{
   max-width:750px;
@@ -75,19 +76,41 @@ p{font-size:20px;line-height:1.6;color:#ddd}
   max-width:650px;
   height:660px;
   margin:auto;
+  isolation:isolate;
 }
 
 .tree-foliage{
   position:absolute;
-  inset:35px 0 55px;
-  background:linear-gradient(110deg,#17201d,#34443c 45%,#18231e);
+  inset:25px 2% 55px;
+  background:
+    radial-gradient(ellipse at 50% 18%,#536b50 0%,transparent 32%),
+    radial-gradient(ellipse at 35% 35%,#405c43 0%,transparent 38%),
+    radial-gradient(ellipse at 65% 55%,#405b40 0%,transparent 40%),
+    radial-gradient(ellipse at 42% 75%,#314a36 0%,transparent 45%),
+    linear-gradient(100deg,#17271d,#354d37 48%,#18291e);
   clip-path:polygon(
-    50% 0%,62% 19%,58% 19%,73% 39%,
-    68% 39%,84% 61%,77% 61%,100% 91%,
-    0% 91%,23% 61%,16% 61%,32% 39%,
-    27% 39%,42% 19%,38% 19%
+    50% 0%,44% 8%,47% 8%,37% 17%,40% 17%,
+    29% 27%,34% 27%,21% 39%,27% 38%,
+    12% 53%,21% 51%,4% 70%,17% 66%,
+    0% 91%,100% 91%,83% 66%,96% 70%,
+    79% 51%,88% 53%,73% 38%,79% 39%,
+    66% 27%,72% 27%,60% 17%,63% 17%,
+    53% 8%,56% 8%
   );
-  filter:drop-shadow(0 0 12px #9993);
+  filter:drop-shadow(0 8px 12px #0009);
+}
+
+.tree-foliage:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse at 20% 28%,#66805a 0 2%,transparent 15%),
+    radial-gradient(ellipse at 75% 38%,#66805a 0 2%,transparent 16%),
+    radial-gradient(ellipse at 38% 58%,#58734e 0 3%,transparent 18%),
+    radial-gradient(ellipse at 70% 75%,#58734e 0 3%,transparent 18%),
+    radial-gradient(ellipse at 30% 83%,#6b8058 0 2%,transparent 14%);
+  opacity:.8;
 }
 
 .tree-foliage:after{
@@ -95,7 +118,7 @@ p{font-size:20px;line-height:1.6;color:#ddd}
   position:absolute;
   inset:0;
   background:repeating-linear-gradient(
-    115deg,transparent 0 35px,#ffffff09 36px 38px
+    115deg,transparent 0 24px,#ffffff08 25px 27px
   );
 }
 
@@ -103,10 +126,12 @@ p{font-size:20px;line-height:1.6;color:#ddd}
   position:absolute;
   width:65px;
   height:90px;
-  background:linear-gradient(90deg,#38291e,#75533c,#38291e);
+  background:linear-gradient(90deg,#302016,#79543a 45%,#392719);
   bottom:0;
   left:50%;
   transform:translateX(-50%);
+  z-index:-1;
+  border-radius:5px 5px 0 0;
 }
 
 .tree-star{
@@ -115,15 +140,60 @@ p{font-size:20px;line-height:1.6;color:#ddd}
   left:50%;
   transform:translateX(-50%);
   font-size:48px;
-  color:#fff4c5;
+  color:#fff2bd;
   text-shadow:0 0 12px #fff,0 0 30px #d9d1a2;
-  z-index:4;
+  z-index:5;
   animation:twinkle 2s infinite alternate;
 }
 
 @keyframes twinkle{
   from{filter:brightness(.8)}
   to{filter:brightness(1.5)}
+}
+
+/* Guirnaldas */
+
+.tree-garlands{
+  position:absolute;
+  inset:35px 0 55px;
+  z-index:2;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.garland{
+  position:absolute;
+  left:50%;
+  width:var(--garland-width);
+  height:75px;
+  border-bottom:2px solid #d4b879;
+  border-radius:0 0 50% 50%;
+  transform:translateX(-50%) rotate(var(--tilt));
+  opacity:.8;
+}
+
+.garland:nth-child(1){top:18%;--garland-width:37%;--tilt:5deg}
+.garland:nth-child(2){top:37%;--garland-width:57%;--tilt:-5deg}
+.garland:nth-child(3){top:57%;--garland-width:78%;--tilt:4deg}
+.garland:nth-child(4){top:76%;--garland-width:94%;--tilt:-3deg}
+
+/* Lucecitas */
+
+.tree-lights{
+  position:absolute;
+  inset:35px 0 55px;
+  z-index:2;
+  pointer-events:none;
+}
+
+.tree-lights span{
+  position:absolute;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#ffe7a0;
+  box-shadow:0 0 8px 3px #ffe7a088;
+  animation:twinkle 1.8s infinite alternate;
 }
 
 .tree-ornaments{
@@ -139,14 +209,22 @@ p{font-size:20px;line-height:1.6;color:#ddd}
   height:19px;
   padding:0;
   border-radius:50%;
-  border:1px solid #f5f5f5;
-  background:radial-gradient(circle at 30% 25%,#fff,#a7a7a7 45%,#555);
+  border:1px solid #f8e9c7;
+  background:radial-gradient(circle at 30% 25%,#fff,#bd5e5e 43%,#722b35);
   box-shadow:0 0 7px #ddd8;
-  transition:.2s;
+  transition:transform .2s,box-shadow .2s;
   display:grid;
   place-items:center;
   color:transparent;
   font:9px Arial;
+}
+
+.ornament:nth-child(3n){
+  background:radial-gradient(circle at 30% 25%,#fff,#e8d18b 43%,#9b7434);
+}
+
+.ornament:nth-child(3n + 1){
+  background:radial-gradient(circle at 30% 25%,#fff,#9db5cf 43%,#455f7a);
 }
 
 .ornament:hover{
@@ -156,9 +234,9 @@ p{font-size:20px;line-height:1.6;color:#ddd}
 }
 
 .ornament.seen{
-  background:radial-gradient(circle at 30% 25%,#fff,#e8d5a2 45%,#aa8548);
+  border-color:#fff5d8;
   box-shadow:0 0 12px #f4d99a;
-  color:#332718;
+  filter:brightness(1.25);
 }
 
 .ornament:focus-visible{
@@ -202,17 +280,35 @@ p{font-size:20px;line-height:1.6;color:#ddd}
   grid-template-columns:repeat(5,1fr);
   gap:10px;
   max-width:650px;
-  margin:30px auto
+  margin:30px auto;
 }
+
 .gift{
   padding:18px 5px;
-  background:#d0d0d0;
-  color:#111;
-  border:2px solid white;
-  font-size:22px;
+  background:#26372c;
+  color:#f3e3c4;
+  border:1px solid #b99a66;
+  font-size:27px;
   transition:.2s;
+  box-shadow:inset 0 0 0 3px #ffffff0a;
 }
-.gift:hover{transform:translateY(-5px);background:#fff}
+
+.gift:hover{
+  transform:translateY(-5px) rotate(-3deg);
+  background:#40533e;
+}
+
+@media(max-width:500px){
+  .tree{height:510px}
+  .tree-foliage{inset:30px 0 45px}
+  .tree-ornaments,.tree-garlands,.tree-lights{inset:30px 0 45px}
+  .ornament{width:13px;height:13px}
+  .tree-trunk{height:70px;width:45px}
+  .tree-star{font-size:37px}
+  .gifts{gap:6px}
+  .gift{padding:13px 2px;font-size:19px}
+}
+
 
 /* MODALES */
 
